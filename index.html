@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dental Craft | Dr Zahoor Ahmad Sheikh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1324;
+      --card: #14263f;
+      --muted: #a9bfdc;
+      --accent: #22b4a7;
+      --accent-2: #4f8bff;
+      --text: #f4f7ff;
+      --shadow: 0 18px 50px rgba(4, 10, 20, 0.45);
+      --radius: 16px;
+      --max-width: 1200px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Manrope", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(79,139,255,0.12), transparent 34%),
+        radial-gradient(circle at 84% 0%, rgba(34,180,167,0.12), transparent 36%),
+        linear-gradient(180deg, #0f1f37 0%, #0b1324 50%, #080f1c 100%);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(90deg, rgba(20,38,63,0.92), rgba(11,19,36,0.92));
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      padding: 4px 10px;
+      background: rgba(61,214,196,0.12);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(61,214,196,0.35);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      align-items: center;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+    }
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(34,180,167,0.08);
+      border: 1px solid rgba(34,180,167,0.18);
+      color: #bff7ee;
+    }
+    .phone-link:hover {
+      background: rgba(34,180,167,0.14);
+      border-color: rgba(34,180,167,0.28);
+    }
+    .phone-link svg {
+      animation: phone-ring 2.3s ease-in-out infinite;
+      transform-origin: center;
+      display: block;
+      position: relative;
+      top: 3px;
+    }
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 42px 22px 72px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      header { position: sticky; }
+      nav { flex-wrap: wrap; }
+    }
+    .card {
+      background:
+        linear-gradient(150deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)),
+        radial-gradient(circle at 18% 18%, rgba(79,139,255,0.12), transparent 52%),
+        var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-top: 26px;
+    }
+    .hero-visual {
+      position: absolute;
+      right: 18px;
+      top: 18px;
+      width: 210px;
+      height: 210px;
+      background-image: url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=600&q=80");
+      background-size: cover;
+      background-position: center;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    @media (max-width: 900px) {
+      .hero-visual { display: none; }
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 20%, rgba(34,180,167,0.2), transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(79,139,255,0.2), transparent 42%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 3vw + 1rem, 3rem);
+      letter-spacing: -0.5px;
+    }
+    .hero .sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+    .hero .cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .button {
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+      color: #04101f;
+      background: linear-gradient(130deg, #9cf0e7, #7fb5ff);
+      box-shadow: 0 12px 30px rgba(34,180,167,0.22);
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(34,180,167,0.28); }
+    .ghost {
+      color: var(--text);
+      background: rgba(20,38,63,0.4);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: none;
+    }
+    .pill-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 8px;
+    }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 0.9rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .service {
+      border-left: 4px solid var(--accent);
+      background: linear-gradient(130deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 24px rgba(4,10,20,0.35);
+      padding-top: 18px;
+    }
+    .service-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 1.1rem;
+      animation: service-bob 3.6s ease-in-out infinite;
+    }
+    .grid .service:nth-child(1) .service-icon { animation-delay: 0s; }
+    .grid .service:nth-child(2) .service-icon { animation-delay: 0.15s; }
+    .grid .service:nth-child(3) .service-icon { animation-delay: 0.3s; }
+    .grid .service:nth-child(4) .service-icon { animation-delay: 0.45s; }
+    .grid .service:nth-child(5) .service-icon { animation-delay: 0.6s; }
+    .grid .service:nth-child(6) .service-icon { animation-delay: 0.75s; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .gallery-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 180px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.32);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #0f1f37;
+    }
+    .gallery-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,0.45));
+    }
+    .gallery-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.05);
+    }
+    .gallery-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 12px;
+      color: #f8fbff;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.55);
+    }
+    .service h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .muted { color: var(--muted); }
+    .section-title {
+      font-size: 1.1rem;
+      margin: 0 0 6px;
+      letter-spacing: 0.3px;
+      color: #dbe8ff;
+    }
+    .kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+    .credentials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .cred {
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 600;
+      color: #c7dbff;
+    }
+    input, textarea {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 120ms ease, background 120ms ease;
+    }
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(244,247,255,0.82);
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+      opacity: 0.9;
+      cursor: pointer;
+    }
+    input[type="date"]::-moz-focus-inner { border: 0; }
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      background: rgba(34,180,167,0.12);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .footer {
+      margin-top: 32px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(79,139,255,0.14);
+      color: #eaf2ff;
+      font-weight: 700;
+      border: 1px solid rgba(79,139,255,0.32);
+      margin-bottom: 12px;
+    }
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .contact-item .ci-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #c8eefe;
+      animation: contact-pop 3s ease-in-out infinite;
+    }
+    .contact-item:nth-child(2) .ci-icon { animation-delay: 0.1s; }
+    .contact-item:nth-child(3) .ci-icon { animation-delay: 0.2s; }
+    .contact-item:nth-child(4) .ci-icon { animation-delay: 0.3s; }
+    .contact-item:nth-child(5) .ci-icon { animation-delay: 0.4s; }
+    .ci-icon svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .contact-item a { color: var(--text); font-weight: 700; }
+    .fab-whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.18);
+      transition: transform 150ms ease, box-shadow 150ms ease;
+      z-index: 20;
+    }
+    .fab-whatsapp:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+    }
+    .fab-whatsapp svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+    @keyframes phone-ring {
+      0%   { transform: scale(1) rotate(0deg); }
+      10%  { transform: scale(1.06) rotate(-10deg); }
+      20%  { transform: scale(1.08) rotate(10deg); }
+      30%  { transform: scale(1.06) rotate(-8deg); }
+      40%  { transform: scale(1.04) rotate(6deg); }
+      50%  { transform: scale(1.02) rotate(-4deg); }
+      60%  { transform: scale(1) rotate(0deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    @keyframes service-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes contact-pop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-4px) scale(1.04); }
+      50% { transform: translateY(-4px) scale(1.04); }
+      60% { transform: translateY(-4px) scale(1.04); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">
+        <span>Dental Craft</span>
+        <span class="badge">A-6141</span>
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#contact">Appointment</a>
+        <a class="phone-link" href="tel:7006320004" aria-label="Call Dental Craft">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="vertical-align:middle; fill: currentColor;">
+            <path d="M6.6 2.4 8.8 2c.5-.1.9.2 1 .7l.5 3c.1.4 0 .7-.3 1l-1.6 1.5c.9 1.8 2.3 3.3 4.2 4.2l1.5-1.6c.3-.3.6-.4 1-.3l3 .5c.5.1.8.5.7 1l-.4 2.2c-.1.5-.5.9-1 1.1-1.3.4-2.7.4-4.1-.1-1.5-.4-3-1.2-4.4-2.4-1.3-1.1-2.3-2.4-3-3.8-.7-1.4-1-2.8-.9-4.1 0-.6.5-1.1 1.1-1.2Z"/>
+          </svg>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section class="card hero">
+        <div class="kicker">Advanced Dental Care</div>
+        <h1>Dental Craft by Dr Zahoor Ahmad Sheikh</h1>
+        <p class="sub">BDS (MUHS) · MIDA | Clinic Registration: A-6141</p>
+        <div class="tagline">Crafting confident smiles with precision, comfort, and care.</div>
+        <div class="hero-visual" aria-hidden="true"></div>
+        <div class="pill-row">
+          <span class="pill">Minimally invasive treatments</span>
+          <span class="pill">Digital diagnostics</span>
+          <span class="pill">Comfort-first anesthesia</span>
+        </div>
+        <div class="cta">
+          <a class="button" href="#contact">Book an appointment</a>
+          <a class="button ghost" href="#services">Explore services</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Credentials & Trust</div>
+        <p class="muted">Led by Dr Zahoor Ahmad Sheikh, bringing modern clinical expertise with a compassionate approach.</p>
+        <div class="credentials">
+          <div class="cred"><strong>Degree</strong><br />BDS, Maharashtra University of Health Sciences (MUHS)</div>
+          <div class="cred"><strong>Membership</strong><br />Member, Indian Dental Association (MIDA)</div>
+          <div class="cred"><strong>Registration</strong><br />Clinic Reg. No: A-6141</div>
+          <div class="cred"><strong>Focus</strong><br />Aesthetic & Preventive Dentistry</div>
+        </div>
+      </section>
+    </div>
+
+    <section id="services" class="card" style="margin-top:20px;">
+      <div class="kicker">What We Do</div>
+      <div class="section-title">Tailored treatments for every smile</div>
+      <div class="grid">
+        <div class="service card">
+          <div class="service-head"><span class="service-icon">🪥</span><h3>Preventive & Hygiene</h3></div>
+          <p class="muted">Routine check-ups, professional cleaning, sealants, and gum health coaching.</p>
+        </div>
+        <div class="service card">
+          <div class="service-head"><span class="service-icon">✨</span><h3>Aesthetic Dentistry</h3></div>
+          <p class="muted">Whitening, veneers, and smile design with digital previews before you commit.</p>
+        </div>
+        <div class="service card">
+          <div class="service-head"><span class="service-icon">🦷</span><h3>Restorative Care</h3></div>
+          <p class="muted">Tooth-colored fillings, crowns, bridges, and conservative root canal therapy.</p>
+        </div>
+        <div class="service card">
+          <div class="service-head"><span class="service-icon">🧭</span><h3>Orthodontics</h3></div>
+          <p class="muted">Aligner-led corrections and braces with a comfort-first, discreet plan.</p>
+        </div>
+        <div class="service card">
+          <div class="service-head"><span class="service-icon">🎈</span><h3>Pediatric Dentistry</h3></div>
+          <p class="muted">Gentle care for kids with behavioral guidance and preventive focus.</p>
+        </div>
+        <div class="service card">
+          <div class="service-head"><span class="service-icon">⏱️</span><h3>Emergency Relief</h3></div>
+          <p class="muted">Rapid pain relief, trauma care, and urgent repairs when every minute matters.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card" style="margin-top:20px;">
+      <div class="kicker">Our Philosophy</div>
+      <div class="section-title">Comfort, clarity, and craftsmanship</div>
+      <p class="muted">Dental Craft blends evidence-based dentistry with a serene patient experience. From digital diagnostics to minimally invasive techniques, we keep you informed at each step and tailor care to your comfort.</p>
+    </section>
+
+    <section id="contact" class="card" style="margin-top:20px;">
+      <div class="kicker">Visit Us</div>
+      <div class="section-title">Schedule your appointment</div>
+      <p class="muted">Share a few details and we will confirm the earliest available slot.</p>
+      <form class="contact" onsubmit="handleSubmit(event)">
+        <label>Full Name
+          <input required type="text" name="name" placeholder="Your name" />
+        </label>
+        <label>Phone
+          <input required type="tel" name="contact" placeholder="Your phone number" inputmode="numeric" pattern="[0-9]{10,15}" title="Enter a valid phone number" oninput="this.value = this.value.replace(/[^0-9]/g, '');" />
+        </label>
+        <label>Preferred Date
+          <input required type="date" name="date" />
+        </label>
+        <label>Your Note
+          <textarea required name="note" placeholder="Tell us about your concern or goal"></textarea>
+        </label>
+        <button type="submit" class="button">Send request</button>
+      </form>
+    </section>
+
+    <section id="connect" class="card" style="margin-top:20px;">
+      <div class="kicker">Contact</div>
+      <div class="section-title">Stay connected</div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span class="ci-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 5.5 2 2 0 0 1 4.06 3h3a1 1 0 0 1 1 .78c.12.52.31 1.28.57 2.24.11.43 0 .88-.31 1.2l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3c.32-.31.77-.42 1.2-.31.96.26 1.72.45 2.24.57a1 1 0 0 1 .78 1Z"/>
+            </svg>
+          </span>
+          <a href="tel:7006320004">Call</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/>
+              <path d="m22 6-10 7L2 6"/>
+            </svg>
+          </span>
+          <a href="mailto:nazarnadeem327@gmail.com">Email</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 12a8 8 0 1 1-3.77-6.73l2.62-1.52"/>
+              <path d="m22 4-2 4-4-2"/>
+            </svg>
+          </span>
+          <a href="https://wa.me/7006320004?text=Hey%2C%20I%27ve%20a%20query%20related%20to%20booking." target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="4" ry="4"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1"/>
+            </svg>
+          </span>
+          <a href="https://example.com/instagram" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <div class="contact-item">
+          <span class="ci-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s-6-5.14-6-11a6 6 0 0 1 12 0c0 5.86-6 11-6 11Z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </span>
+          <a href="https://example.com/location" target="_blank" rel="noopener">Clinic Location</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      Dental Craft · Dr Zahoor Ahmad Sheikh · BDS (MUHS) · MIDA · Reg. A-6141<br/>
+      Designed &amp; developed by <a href="https://www.nazarnadeem.dev" target="_blank" rel="noopener" style="color:#fff; font-weight:700;">Nazar Nadeem.</a>
+    </div>
+  </main>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.name.value.trim();
+      const contact = form.contact.value.trim();
+      const date = form.date.value ? form.date.value : "Not specified";
+      const note = form.note.value.trim() || "No additional note";
+      if (!name || !contact || !form.date.value || !form.note.value.trim()) {
+        alert("Please fill out all fields (name, phone, date, and note).");
+        return;
+      }
+      const subject = encodeURIComponent("Dental Craft | Appointment Query");
+      const body = encodeURIComponent(
+        `Hey, I've a query related to booking.\n\nName: ${name}\nPhone: ${contact}\nPreferred Date: ${date}\nNote: ${note}\n`
+      );
+      const mailtoUrl = `mailto:nazarnadeem327@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = mailtoUrl;
+      setTimeout(() => {
+        alert("Opening your email app to send the details.");
+      }, 50);
+      form.reset();
+    }
+  </script>
+  <a class="fab-whatsapp" href="https://wa.me/7006320004?text=Hey%2C%20I%27ve%20a%20query%20related%20to%20booking." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.06 4C9.56 4 4.3 9.16 4.3 15.53c0 2.56.86 4.93 2.32 6.84L5 28l5.77-1.84a11.2 11.2 0 0 0 5.29 1.3c6.5 0 11.76-5.15 11.76-11.5C27.82 9.16 22.56 4 16.06 4zm0 20.86c-1.8 0-3.47-.52-4.89-1.41l-.35-.21-3.43 1.1 1.12-3.32-.23-.34a9.18 9.18 0 0 1-1.48-5.03c0-5.12 4.25-9.28 9.47-9.28 5.23 0 9.47 4.16 9.47 9.28s-4.24 9.28-9.47 9.28zm5.18-6.9c-.28-.14-1.68-.82-1.94-.91-.26-.1-.45-.14-.64.14-.19.29-.74.91-.9 1.09-.16.19-.33.21-.62.07-.28-.14-1.17-.44-2.24-1.4-.83-.74-1.39-1.65-1.56-1.93-.16-.29-.02-.45.12-.59.13-.13.28-.33.42-.5.14-.17.19-.29.28-.48.1-.19.05-.36-.02-.5-.07-.14-.63-1.51-.86-2.07-.22-.53-.45-.45-.62-.46h-.53c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43 0 1.43 1.03 2.8 1.17 2.99.14.19 2.02 3.2 4.9 4.35.69.3 1.23.48 1.65.62.69.22 1.32.19 1.82.12.56-.08 1.68-.69 1.92-1.35.24-.67.24-1.24.17-1.35-.07-.11-.26-.18-.55-.32z"/>
+    </svg>
+  </a>
+</body>
+</html>
